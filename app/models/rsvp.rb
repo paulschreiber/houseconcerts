@@ -10,6 +10,12 @@ class RSVP < ApplicationRecord
 
   belongs_to :show
 
+  # RSVP has no "start" column of its own, but Person#attendance_history and
+  # #cancellation_history select shows.start into it. Declaring the type here
+  # makes that value a time-zone-aware Time like Show#start, instead of a
+  # bare UTC Time that renders a day late for an evening show.
+  attribute :start, :datetime
+
   enum :response, { no: 0, yes: 1 }, default: :no
   enum :confirmed, { unconfirmed: 0, waitlisted: 1, confirmed: 2 }, prefix: true, default: :unconfirmed
 
