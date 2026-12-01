@@ -506,7 +506,7 @@ with a photo size’s URL, and accept uploads from anyone.
     <Directory /data/sites/houseconcerts/current/public>
         Require all granted
         Options -MultiViews +FollowSymLinks
-        AllowOverride all
+        AllowOverride None
     </Directory>
 
     SSLCertificateFile    /etc/letsencrypt/live/houseconcerts.example/fullchain.pem
