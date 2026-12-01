@@ -233,19 +233,34 @@ class NotifyMailerTest < ActionMailer::TestCase
 
   test "rsvp lists attended and cancelled shows together, newest first" do
     person = Person.create!(first_name: "Jane", last_name: "Smith", email: "jane.smith@example.com")
-    create_past_rsvp(person, create_past_show("Oldest Show", 3), seats_reserved: 2, seats_used: 2)
-    cancelled = create_past_rsvp(person, create_past_show("Middle Show", 2), seats_reserved: 2, seats_used: nil)
+    # Pinned to a date in standard time (EST, UTC-5), not whatever day the suite
+    # happens to run on: an evening show's date only crosses into the next UTC
+    # day during EST, so a "now" in daylight time (EDT, UTC-4) would make this
+    # test pass even if cancellation_history's date (it selects shows.start the
+    # same way attendance_history does) lost time-zone-aware casting again.
+    oldest = middle = newest = nil
+    travel_to Time.zone.local(2026, 12, 15, 12) do
+      oldest = create_past_show("Oldest Show", 3)
+      middle = create_past_show("Middle Show", 2)
+      newest = create_past_show("Newest Show", 1)
+    end
+    create_past_rsvp(person, oldest, seats_reserved: 2, seats_used: 2)
+    create_past_rsvp(person, middle, seats_reserved: 2, seats_used: 1)
+    cancelled = create_past_rsvp(person, newest, seats_reserved: 2, seats_used: nil)
     travel_to Time.zone.local(2026, 9, 1, 12) do
       cancelled.update!(response: "no")
     end
-    create_past_rsvp(person, create_past_show("Newest Show", 1), seats_reserved: 2, seats_used: 1)
     rsvp = RSVP.create!(show: shows(:upcoming), first_name: person.first_name, last_name: person.last_name,
                         email: person.email, response: "yes", confirmed: "confirmed", seats_reserved: 2)
 
     body = NotifyMailer.rsvp(rsvp, "new", nil).body.encoded
 
-    rows = history_rows(body).map { |row| row.css("td")[1..].map { |td| td.text.strip } }
-    assert_equal [ [ "Newest Show", "1 / 2" ], [ "Middle Show", "Cancelled 2026-09-01" ], [ "Oldest Show", "2 / 2" ] ], rows
+    rows = history_rows(body).map { |row| row.css("td").map { |td| td.text.strip } }
+    assert_equal [
+      [ newest.start.to_date.iso8601, "Newest Show", "Cancelled 2026-09-01" ],
+      [ middle.start.to_date.iso8601, "Middle Show", "1 / 2" ],
+      [ oldest.start.to_date.iso8601, "Oldest Show", "2 / 2" ]
+    ], rows
     assert_not_includes body, "No previous reservations."
   end
 
