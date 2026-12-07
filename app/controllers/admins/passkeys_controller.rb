@@ -63,7 +63,7 @@ module Admins
       def require_current_password
         return if resource.valid_password?(params[:current_password].to_s)
 
-        session.delete(:webauthn_challenge)
+        session.delete(:passkey_registration_challenge)
         set_flash_message! :alert, :current_password_invalid
         redirect_to after_update_path
       end

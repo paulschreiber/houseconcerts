@@ -46,7 +46,7 @@ module Admins
 
       assert_redirected_to admin_passkeys_path
       assert_equal "Passkey “My Passkey” created successfully.", flash[:notice]
-      assert_nil session[:webauthn_challenge]
+      assert_nil session[:passkey_registration_challenge]
     end
 
     test "does not create a passkey when user verification was not performed" do
@@ -81,7 +81,7 @@ module Admins
         end
         assert_redirected_to admin_passkeys_path
         assert_equal "Enter your current password to add a passkey.", flash[:alert]
-        assert_nil session[:webauthn_challenge]
+        assert_nil session[:passkey_registration_challenge]
       end
     end
 
@@ -163,7 +163,7 @@ module Admins
       # fake authenticator.
       def registration_credential(user_verified: true)
         post admin_passkey_registration_options_path
-        @client.create(challenge: session[:webauthn_challenge], user_verified: user_verified)
+        @client.create(challenge: session[:passkey_registration_challenge], user_verified: user_verified)
       end
   end
 end
