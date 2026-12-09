@@ -33,7 +33,7 @@ jobs:
         uses: shimataro/ssh-key-action@87a8f067114a8ce263df83e9ed5c849953548bc3 # v2.8.1
         with:
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          name: id_ed25519
+          name: id_ecdsa
           known_hosts: ${{ vars.DEPLOY_KNOWN_HOSTS }}
 
       - name: Deploy
