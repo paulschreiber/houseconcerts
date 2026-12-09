@@ -49,11 +49,11 @@ Then check:
 ## 2. Make the SSH keys
 
 On your development machine, your own key for deploying from it (skip it if
-`~/.ssh/id_ed25519` already exists), then the GitHub Actions deploy key:
+`~/.ssh/id_ecdsa` already exists), then the GitHub Actions deploy key:
 
 ```bash
-ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519
-ssh-keygen -t ed25519 -N "" -C "github-actions houseconcerts deploy" -f ~/houseconcerts_deploy_key
+ssh-keygen -t ecdsa -b 384 -N "" -f ~/.ssh/id_ecdsa
+ssh-keygen -t ecdsa -b 384 -N "" -C "github-actions houseconcerts deploy" -f ~/houseconcerts_deploy_key
 ```
 
 ## 3. Create the deploy user
@@ -62,7 +62,7 @@ From your development machine:
 
 ```bash
 ssh "$SERVER" mkdir -p houseconcerts-setup
-scp config/deploy/setup_deploy_user.sh ~/.ssh/id_ed25519.pub ~/houseconcerts_deploy_key.pub \
+scp config/deploy/setup_deploy_user.sh ~/.ssh/id_ecdsa.pub ~/houseconcerts_deploy_key.pub \
   "$SERVER":houseconcerts-setup/
 ```
 
@@ -70,7 +70,7 @@ Then on the server:
 
 ```bash
 sudo bash ~/houseconcerts-setup/setup_deploy_user.sh \
-  ~/houseconcerts-setup/id_ed25519.pub ~/houseconcerts-setup/houseconcerts_deploy_key.pub
+  ~/houseconcerts-setup/id_ecdsa.pub ~/houseconcerts-setup/houseconcerts_deploy_key.pub
 ```
 
 ## 4. Deploy from your development machine
