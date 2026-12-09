@@ -14,7 +14,7 @@ end
 
 # The relying party name is the site name, which is a setting, so it's read when
 # a passkey is registered rather than when the app boots. Prepended because
-# WebAuthn::RelyingParty only takes a fixed string (webauthn 3.5.1).
+# WebAuthn::RelyingParty only takes a fixed string (webauthn 3.5.2).
 module RelyingPartySiteName
   def name
     Settings.site_name

@@ -36,7 +36,7 @@ module Admins
 
     def destroy
       # Loaded before super so its name is still available for the flash and
-      # the email. The gem's destroy raises if the record isn't destroyed.
+      # the email.
       @passkey = resource.passkeys.find(params.expect(:id))
       super
       AdminMailer.passkey_removed(resource, @passkey.name, request.remote_ip).deliver_later
@@ -50,7 +50,7 @@ module Admins
 
       # Keeps the new passkey for the flash message and the email. It may be
       # unsaved (e.g. a blank name); the gem checks persisted? itself.
-      def verify_and_save_passkey(passkey_from_params)
+      def verify_and_save_passkey(public_key_credential)
         @passkey = super
       end
 
@@ -63,7 +63,7 @@ module Admins
       def require_current_password
         return if resource.valid_password?(params[:current_password].to_s)
 
-        session.delete(:passkey_registration_challenge)
+        challenge_store.consume(:passkey_registration)
         set_flash_message! :alert, :current_password_invalid
         redirect_to after_update_path
       end
