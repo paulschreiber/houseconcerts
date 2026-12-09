@@ -52,9 +52,15 @@ On your development machine, your own key for deploying from it (skip it if
 `~/.ssh/id_ecdsa` already exists), then the GitHub Actions deploy key:
 
 ```bash
-ssh-keygen -t ecdsa -b 384 -N "" -f ~/.ssh/id_ecdsa
-ssh-keygen -t ecdsa -b 384 -N "" -C "github-actions houseconcerts deploy" -f ~/houseconcerts_deploy_key
+ssh-keygen -t ecdsa -b 384 -m PEM -N "" -f ~/.ssh/id_ecdsa
+ssh-keygen -t ecdsa -b 384 -m PEM -N "" -C "github-actions houseconcerts deploy" -f ~/houseconcerts_deploy_key
 ```
+
+`-m PEM` matters: Capistrano can’t sign in with an ECDSA key in OpenSSH’s
+default format (net-ssh 8.2.0 with openssl 4.0.2 on Ruby 4.0 fails with
+“missing private key”). Remove it once net-ssh fixes that. To convert an
+existing key in place, which OpenSSH still reads:
+`ssh-keygen -p -m PEM -N "" -P "" -f ~/.ssh/id_ecdsa`.
 
 ## 3. Create the deploy user
 
