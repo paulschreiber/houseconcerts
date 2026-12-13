@@ -78,5 +78,5 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "image_processing", "~> 2.2"
+gem "image_processing", "~> 2.3"
 gem "ruby-vips", "~> 2.0"
