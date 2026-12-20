@@ -84,7 +84,7 @@ GEM
     base64 (0.3.0)
     bcrypt (3.1.22)
     bcrypt_pbkdf (1.1.2)
-    bigdecimal (4.1.3)
+    bigdecimal (4.1.4)
     bindata (2.5.1)
     bindex (0.8.1)
     bootsnap (1.26.2)
@@ -178,26 +178,19 @@ GEM
       raabro (~> 1.4)
     globalid (1.5.0)
       activesupport (>= 6.1)
-    google-protobuf (4.36.2)
-      bigdecimal
+    google-protobuf (4.37.1)
       rake (~> 13.3)
-    google-protobuf (4.36.2-aarch64-linux-gnu)
-      bigdecimal
+    google-protobuf (4.37.1-aarch64-linux-gnu)
       rake (~> 13.3)
-    google-protobuf (4.36.2-aarch64-linux-musl)
-      bigdecimal
+    google-protobuf (4.37.1-aarch64-linux-musl)
       rake (~> 13.3)
-    google-protobuf (4.36.2-arm64-darwin)
-      bigdecimal
+    google-protobuf (4.37.1-arm64-darwin)
       rake (~> 13.3)
-    google-protobuf (4.36.2-x86_64-darwin)
-      bigdecimal
+    google-protobuf (4.37.1-x86_64-darwin)
       rake (~> 13.3)
-    google-protobuf (4.36.2-x86_64-linux-gnu)
-      bigdecimal
+    google-protobuf (4.37.1-x86_64-linux-gnu)
       rake (~> 13.3)
-    google-protobuf (4.36.2-x86_64-linux-musl)
-      bigdecimal
+    google-protobuf (4.37.1-x86_64-linux-musl)
       rake (~> 13.3)
     htmlbeautifier (1.4.3)
     humanize (3.1.0)
@@ -431,24 +424,24 @@ GEM
     rubyzip (3.7.1)
     safety_net_attestation (0.5.0)
       jwt (>= 2.0, < 4.0)
-    sass-embedded (1.108.2)
+    sass-embedded (1.109.0)
       google-protobuf (~> 4.31)
       rake (~> 13.3)
-    sass-embedded (1.108.2-aarch64-linux-gnu)
+    sass-embedded (1.109.0-aarch64-linux-gnu)
       google-protobuf (~> 4.31)
-    sass-embedded (1.108.2-aarch64-linux-musl)
+    sass-embedded (1.109.0-aarch64-linux-musl)
       google-protobuf (~> 4.31)
-    sass-embedded (1.108.2-arm-linux-gnueabihf)
+    sass-embedded (1.109.0-arm-linux-gnueabihf)
       google-protobuf (~> 4.31)
-    sass-embedded (1.108.2-arm-linux-musleabihf)
+    sass-embedded (1.109.0-arm-linux-musleabihf)
       google-protobuf (~> 4.31)
-    sass-embedded (1.108.2-arm64-darwin)
+    sass-embedded (1.109.0-arm64-darwin)
       google-protobuf (~> 4.31)
-    sass-embedded (1.108.2-x86_64-darwin)
+    sass-embedded (1.109.0-x86_64-darwin)
       google-protobuf (~> 4.31)
-    sass-embedded (1.108.2-x86_64-linux-gnu)
+    sass-embedded (1.109.0-x86_64-linux-gnu)
       google-protobuf (~> 4.31)
-    sass-embedded (1.108.2-x86_64-linux-musl)
+    sass-embedded (1.109.0-x86_64-linux-musl)
       google-protobuf (~> 4.31)
     securerandom (0.4.1)
     selenium-webdriver (4.54.0)
@@ -628,7 +621,7 @@ CHECKSUMS
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bcrypt (3.1.22) sha256=1f0072e88c2d705d94aff7f2c5cb02eb3f1ec4b8368671e19112527489f29032
   bcrypt_pbkdf (1.1.2) sha256=c2414c23ce66869b3eb9f643d6a3374d8322dfb5078125c82792304c10b94cf6
-  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+  bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
   bindata (2.5.1) sha256=53186a1ec2da943d4cb413583d680644eb810aacbf8902497aac8f191fad9e58
   bindex (0.8.1) sha256=7b1ecc9dc539ed8bccfc8cb4d2732046227b09d6f37582ff12e50a5047ceb17e
   bootsnap (1.26.2) sha256=f0d749dcda6bf5e3d324bc7e126009b2127d2b83db74273d8ded3b4c8e322bb7
@@ -675,13 +668,13 @@ CHECKSUMS
   friendly_id (5.7.0) sha256=b8994416ebaceebc7c60bc556e84ef32a3a663e2e582eb04c429216cc98de4c4
   fugit (1.14.0) sha256=e311a9cc85a54bb67649df45060e721282a1e2c8ebad40e41874a3a7d576f37e
   globalid (1.5.0) sha256=2b38ddb12f0765feba4a38b71032d8917ee341aaec0931f5d362eb5b192de4a3
-  google-protobuf (4.36.2) sha256=2f8daff50ae14aad36ab0ccdcf284065fa71d726c444efe114e6db82ffe62494
-  google-protobuf (4.36.2-aarch64-linux-gnu) sha256=c3279ec6eaa59f6ed6276eda2a33cffb4306471183ab79a332e698b8564f5169
-  google-protobuf (4.36.2-aarch64-linux-musl) sha256=0772c9dde1e6dce9a6b44d1d35c28c29adee99d9bd6aff5e21840daeb22161ce
-  google-protobuf (4.36.2-arm64-darwin) sha256=f70d810e6bbab9d8ad9c1d5fd685a21de4c10ad3ad32efb9455e17e5b1286917
-  google-protobuf (4.36.2-x86_64-darwin) sha256=8d1bd2a344f7f589703b202ad2ee4cca8ef731b4ced45782ef92d385967384ba
-  google-protobuf (4.36.2-x86_64-linux-gnu) sha256=d25a820873e423f1d209ae8c672a4a28b019e2429debd0901d26670a0b4e14db
-  google-protobuf (4.36.2-x86_64-linux-musl) sha256=0fa17686c896da96a60a705e56ddc7d4ff56413f52787c655bd4c9fb33ffe14f
+  google-protobuf (4.37.1) sha256=51d3eb0a10ca20ce61eb2eaafcf6a0c8c506e0ae6952dc81bf7ba9ff9532f48a
+  google-protobuf (4.37.1-aarch64-linux-gnu) sha256=ad28eda4f9c6003536961cdcc36142e8256a8cd5f278133249c40b920ca3b967
+  google-protobuf (4.37.1-aarch64-linux-musl) sha256=c453e2fe14d559e6fdc80898f9f1e3e0087fd53879b1eafb020a1af37639e891
+  google-protobuf (4.37.1-arm64-darwin) sha256=b207b982ccd6faadf6b9b06273b71e0eefac67532f744c9596a66cf2b2488c5c
+  google-protobuf (4.37.1-x86_64-darwin) sha256=d2bfc180494ff4a0243533359176c775c2ecf91332bc3dfe6c371a2131b26c18
+  google-protobuf (4.37.1-x86_64-linux-gnu) sha256=dbfec358670257ab0aa7f4455404e88b5253d592af8c84b8243161d7d420c1ea
+  google-protobuf (4.37.1-x86_64-linux-musl) sha256=4d4aecac0da770ca5ac7dbd8732c64d7dc2d1d9a1a4f811e4f22bb7b1794cafb
   htmlbeautifier (1.4.3) sha256=b43d08f7e2aa6ae1b5a6f0607b4ed8954c8d4a8e85fd2336f975dda1e4db385b
   humanize (3.1.0) sha256=cbcc371a885bd661239d1e7a0cd192bc6e5f090b43973bae38ed5bfe57913bbe
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
@@ -770,15 +763,15 @@ CHECKSUMS
   ruby-vips (2.3.0) sha256=e685ec02c13969912debbd98019e50492e12989282da5f37d05f5471442f5374
   rubyzip (3.7.1) sha256=483aa0f698822a290c0edf2aee6f41bc80870878cb5cd74af03b48d006c85e9e
   safety_net_attestation (0.5.0) sha256=c8cd01dd550dbe8553862918af6355a04672db11d218ec96104ce3955293f2aa
-  sass-embedded (1.108.2) sha256=d3df2784ab3195aae3c5893a7dabe985d191cae4210868f99774d0f5ae7b97af
-  sass-embedded (1.108.2-aarch64-linux-gnu) sha256=79372c347ebfef0b80c29511487e80a78950b449538d1c162b2bc09b92967587
-  sass-embedded (1.108.2-aarch64-linux-musl) sha256=e09cd8faf9468ee726bfc225d6fdb1705d12fb4d323039e1b2176f13d318d41f
-  sass-embedded (1.108.2-arm-linux-gnueabihf) sha256=de55d4296132b44399a615dd7b676589bb1c546496683e746ccc3559412ef62e
-  sass-embedded (1.108.2-arm-linux-musleabihf) sha256=3404e087506d9ec30ab417f6f3b7a444d99e781d8b197c7ecfef90769b095cc6
-  sass-embedded (1.108.2-arm64-darwin) sha256=08d38ac71e9b6fcb651efeb40c7a27394357d8a044e19f620712a410f68c2c03
-  sass-embedded (1.108.2-x86_64-darwin) sha256=e1e97527a9392d8368a9e3fbe34822ae0353432eed874d7634a036386364589d
-  sass-embedded (1.108.2-x86_64-linux-gnu) sha256=797f7128c5cb11e527e390c2a8dbbdee09832e43b754f2c2ce7f691e27fec75d
-  sass-embedded (1.108.2-x86_64-linux-musl) sha256=a0e16d18bd90a63139fe5644a915abb6073a12660e4648754c5a5240dc65444e
+  sass-embedded (1.109.0) sha256=fb67b177edf46a2ccabf28089a559b6199a24c92fcf4a4f317275f53baad6412
+  sass-embedded (1.109.0-aarch64-linux-gnu) sha256=b7ee8eff03cb3487e0fe507841332bb3a19654168191e62fa13874849cdeb9d1
+  sass-embedded (1.109.0-aarch64-linux-musl) sha256=6d78aa6ed45dae733029194797922ec7886469eb1f71d414d50e28cf41ac3539
+  sass-embedded (1.109.0-arm-linux-gnueabihf) sha256=41a254539384978057ce59902b439989c9b6a3dcf350da310512c67dce0d10d3
+  sass-embedded (1.109.0-arm-linux-musleabihf) sha256=ff4d1efe957abc8bf46dce04f1f832f6bd11ae484f60a14c8c0cee023d0d530c
+  sass-embedded (1.109.0-arm64-darwin) sha256=200cddff1a57168386325a13c4978b7e73950c8b98a080f35e01a05d44b84a89
+  sass-embedded (1.109.0-x86_64-darwin) sha256=0499bef41ba97df4b1ea60aa0612eacc104405669220d0941733e50438caf1d9
+  sass-embedded (1.109.0-x86_64-linux-gnu) sha256=df1ce21d3791a616456c31b29c63379b679eed65fe0f7b65c3e4906f0be387f7
+  sass-embedded (1.109.0-x86_64-linux-musl) sha256=c931080369167d7f1953f27008cd1d8fa8fea6ce44fb09a1ea69489364f81dc1
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
   selenium-webdriver (4.54.0) sha256=05d70985b35d340db8d9d976ef5ed6e4559f2fad849f44359cc83d9c46698f7d
   solid_cable (4.1.0) sha256=828e3d509207b82b4f05f4e9c85f696994710679b52d511aa7f97ebd212d3226
