@@ -150,7 +150,7 @@ GEM
     devise-webauthn (0.6.0)
       devise (>= 4.9)
       webauthn (~> 3.0)
-    drb (2.2.3)
+    drb (2.3.0)
     ed25519 (1.4.0)
     erb (6.0.7)
     erubi (1.13.1)
@@ -656,7 +656,7 @@ CHECKSUMS
   deep_merge (1.2.2) sha256=83ced3a3d7f95f67de958d2ce41b1874e83c8d94fe2ddbff50c8b4b82323563a
   devise (5.0.4) sha256=d605f2b85854e74e56ee789e2d398702bc2d06e6bcd894717a670a3199c74cc1
   devise-webauthn (0.6.0) sha256=5a39692c4c92e13c47e6fc51f291fb98e47ac87e581fb8d4e6d44519763fbfb3
-  drb (2.2.3) sha256=0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373
+  drb (2.3.0) sha256=f9565086a6f73af41499c3ccc051dc5211a8e085816eaae61802105cb42e6118
   ed25519 (1.4.0) sha256=16e97f5198689a154247169f3453ef4cfd3f7a47481fde0ae33206cdfdcac506
   erb (6.0.7) sha256=c5ca6dc25b0ef974a44dc8f59fe847577122483b1968a38dec305c60bf91ee92
   erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
