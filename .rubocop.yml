@@ -28,9 +28,9 @@ Style/Documentation:
 Style/EndlessMethod:
   EnforcedStyle: disallow
 Metrics/CyclomaticComplexity:
-  Enabled: false
+  Max: 10
 Metrics/PerceivedComplexity:
-  Enabled: false
+  Max: 10
 Metrics/MethodLength:
   Enabled: false
 Metrics/ClassLength:
