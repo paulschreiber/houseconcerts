@@ -5,7 +5,7 @@ A Rails app for managing house concerts: shows, artists, venues, invitations and
 ## Stack
 
 - Rails 8.1, MySQL (`database.yml`; `DB_HOST` defaults to `localhost`)
-- Ruby 3.3 in production, `.ruby-version` (4.0.x) in development. Code must run on 3.3: CI tests both, and RuboCop targets 3.3.
+- Ruby 3.3 in production, `.ruby-version` (4.1.x) in development. Code must run on 3.3: CI tests both, and RuboCop targets 3.3.
 - No JS/CSS build step: importmap-rails for JavaScript, dartsass-rails for SCSS. `package.json` only holds lint and format tools.
 - Admin UI is Madmin, mounted at `/backstage/`. App-specific changes to Madmin are in `config/initializers/madmin.rb` (`MadminPatches`) and `app/madmin/`.
 - Admin sign-in uses Devise, plus passkeys from devise-webauthn (`Admins::PasskeysController`).
