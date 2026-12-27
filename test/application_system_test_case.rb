@@ -1,5 +1,6 @@
 require "test_helper"
 require "support/capybara_chrome_reset"
+require "support/capybara_frame_navigation_retry"
 
 Capybara.server_host = "localhost"
 
