@@ -57,7 +57,7 @@ jobs:
       # (libde265) and AVIF (dav1d) uploads; this action doesn't install
       # recommended packages, so they're listed here.
       - name: Install libvips
-        uses: awalsh128/cache-apt-pkgs-action@9b0ebd2696a96af6cadc7d8863f1facc97353a82 # v2.0.4
+        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
         with:
           packages: libvips libheif-plugin-libde265 libheif-plugin-dav1d
           version: 1.1
