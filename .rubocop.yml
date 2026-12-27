@@ -16,9 +16,7 @@ AllCops:
   TargetRubyVersion: 3.3
   Exclude:
     - "db/**/*"
-    - "script/**/*"
     - "bin/*"
-    - "Gemfile.lock"
 Layout/LineLength:
   Enabled: false
 Metrics/BlockLength:
@@ -29,8 +27,6 @@ Style/Documentation:
   Enabled: false
 Style/EndlessMethod:
   EnforcedStyle: disallow
-Style/NumericLiterals:
-  Enabled: false
 Metrics/CyclomaticComplexity:
   Enabled: false
 Metrics/PerceivedComplexity:
@@ -51,13 +47,7 @@ Layout/IndentationConsistency:
   Enabled: true
 Layout/IndentationWidth:
   Enabled: true
-Layout/BlockAlignment:
-  Enabled: true
-Layout/SpaceAroundOperators:
-  Enabled: true
 Bundler:
-  Enabled: true
-Gemspec:
   Enabled: true
 Layout:
   Enabled: true
@@ -69,8 +59,6 @@ Naming:
   Enabled: true
 Performance:
   Enabled: true
-  Exclude:
-    - "test/**/*"
 Rails:
   Enabled: true
 Security:
