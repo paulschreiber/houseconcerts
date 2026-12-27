@@ -72,3 +72,8 @@ Style:
 Rails/DuplicateScope:
   Exclude:
     - "app/madmin/resources/**/*"
+
+# Tests skip validations on purpose, to set up records.
+Rails/SkipsModelValidations:
+  Exclude:
+    - "test/**/*"

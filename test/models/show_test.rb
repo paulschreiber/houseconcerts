@@ -185,7 +185,7 @@ class ShowTest < ActiveSupport::TestCase
   end
 
   test "next_show? is false for every show when there is no upcoming show" do
-    Show.upcoming.update_all(status: "cancelled") # rubocop:disable Rails/SkipsModelValidations
+    Show.upcoming.update_all(status: "cancelled")
 
     assert_not shows(:upcoming).next_show?
     assert_not shows(:past).next_show?
@@ -408,7 +408,7 @@ class ShowTest < ActiveSupport::TestCase
     parties.first.cancel!
     assert_equal "waitlisted", show.reload.availability
 
-    show.update_columns(availability: "sold_out") # rubocop:disable Rails/SkipsModelValidations
+    show.update_columns(availability: "sold_out")
     show.update_availability
     assert_equal "sold_out", show.reload.availability
   end
@@ -428,7 +428,7 @@ class ShowTest < ActiveSupport::TestCase
     cancelled = shows(:upcoming)
     cancelled.update!(status: "cancelled", availability: "sold_out")
     past = shows(:past)
-    past.update_columns(availability: "sold_out") # rubocop:disable Rails/SkipsModelValidations
+    past.update_columns(availability: "sold_out")
 
     cancelled.update_availability
     past.update_availability
@@ -504,14 +504,14 @@ class ShowTest < ActiveSupport::TestCase
     travel_to show.reminder_time do
       assert_includes Show.reminders_due, show
 
-      show.update_column(:auto_remind_attempted_at, Time.current) # rubocop:disable Rails/SkipsModelValidations
+      show.update_column(:auto_remind_attempted_at, Time.current)
       assert_not_includes Show.reminders_due, show
     end
   end
 
   test "changing start resets the automatic reminder attempt" do
     show = shows(:upcoming)
-    show.update_column(:auto_remind_attempted_at, 1.hour.ago) # rubocop:disable Rails/SkipsModelValidations
+    show.update_column(:auto_remind_attempted_at, 1.hour.ago)
 
     show.update!(start: show.start + 1.day, end: nil)
 
@@ -597,6 +597,6 @@ class ShowTest < ActiveSupport::TestCase
     # Moves the show inside the window where it gets no waitlist.
     def start_soon(show)
       soon = (Settings.show.availability_cutoff_hours - 1).hours.from_now
-      show.update_columns(start: soon, end: soon + 2.hours) # rubocop:disable Rails/SkipsModelValidations
+      show.update_columns(start: soon, end: soon + 2.hours)
     end
 end

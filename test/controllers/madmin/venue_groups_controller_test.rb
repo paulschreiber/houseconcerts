@@ -76,7 +76,7 @@ module Madmin
 
     test "index lists venue groups by name, with the sort arrow on Name" do
       # Newest first (Madmin's default) would put Zebra first.
-      VenueGroup.create!(name: "Aardvark Group").update_column(:created_at, 1.day.ago) # rubocop:disable Rails/SkipsModelValidations
+      VenueGroup.create!(name: "Aardvark Group").update_column(:created_at, 1.day.ago)
       VenueGroup.create!(name: "Zebra Group")
 
       get madmin_venue_groups_path

@@ -284,7 +284,7 @@ class NextShowRakeTest < ActiveSupport::TestCase
   test "confirm reports a failed confirmation instead of miscounting it as sent" do
     ok_rsvp = RSVP.create!(show: shows(:upcoming), email: "confirm-ok@example.com", first_name: "To", last_name: "Confirm", response: "yes", seats_reserved: 1)
     bad_rsvp = RSVP.create!(show: shows(:upcoming), email: "confirm-fail@example.com", first_name: "To", last_name: "Fail", response: "yes", seats_reserved: 1)
-    bad_rsvp.update_column(:first_name, "") # rubocop:disable Rails/SkipsModelValidations
+    bad_rsvp.update_column(:first_name, "")
 
     assert_emails 1 do
       out, = capture_io { Rake::Task["next_show:confirm"].invoke }

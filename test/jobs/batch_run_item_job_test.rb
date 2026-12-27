@@ -308,7 +308,7 @@ class BatchRunItemJobTest < ActiveSupport::TestCase
     # Bypasses callbacks (incl. the admin RSVP-change notification, which
     # isn't what this test is about) to simulate the RSVP having been
     # waitlisted after the batch snapshot but before this job ran.
-    rsvp.update_column(:confirmed, "waitlisted") # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_column(:confirmed, "waitlisted")
     batch_run = create_run(kind: "remind")
     item = batch_run.batch_run_items.create!(recipient: rsvp)
 

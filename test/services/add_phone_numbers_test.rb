@@ -40,7 +40,7 @@ class AddPhoneNumbersTest < ActiveSupport::TestCase
   test "fills in a phone number saved as blank" do
     rsvp(shows(:past), "2125550001")
     person = Person.create!(first_name: "Jane", last_name: "Smith", email: "jane.smith@example.com")
-    person.update_column(:phone_number, "") # rubocop:disable Rails/SkipsModelValidations
+    person.update_column(:phone_number, "")
 
     assert_equal [ person ], AddPhoneNumbers.call
     assert_predicate person.reload.phone_number, :present?
@@ -53,7 +53,7 @@ class AddPhoneNumbersTest < ActiveSupport::TestCase
                    phone_number: "212555000#{i}")
       Person.create!(first_name:, last_name: "Smith", email:)
     end
-    Person.where(last_name: "Smith").update_all(phone_number: nil) # rubocop:disable Rails/SkipsModelValidations
+    Person.where(last_name: "Smith").update_all(phone_number: nil)
 
     people = assert_queries_match(/FROM [`"]rsvps[`"]/, count: 1) { AddPhoneNumbers.call }
 

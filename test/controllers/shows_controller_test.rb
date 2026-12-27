@@ -83,7 +83,7 @@ class ShowsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "index shows a message when there are no upcoming shows" do
-    Show.update_all(status: "cancelled") # rubocop:disable Rails/SkipsModelValidations
+    Show.update_all(status: "cancelled")
 
     get root_path
 
@@ -184,7 +184,7 @@ class ShowsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "shows shows a message when there are no past shows" do
-    Show.update_all(status: "cancelled") # rubocop:disable Rails/SkipsModelValidations
+    Show.update_all(status: "cancelled")
 
     get past_shows_path
 

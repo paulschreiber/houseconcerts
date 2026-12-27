@@ -204,8 +204,8 @@ module Madmin
       # pass by coincidence via insertion-order tiebreaking; force created_at
       # into the opposite order of start so this only passes if the
       # controller actually sorts by start.
-      soon.update_column(:created_at, 1.hour.ago) # rubocop:disable Rails/SkipsModelValidations
-      later.update_column(:created_at, 1.hour.from_now) # rubocop:disable Rails/SkipsModelValidations
+      soon.update_column(:created_at, 1.hour.ago)
+      later.update_column(:created_at, 1.hour.from_now)
 
       get madmin_shows_path(scope: "upcoming")
 
@@ -220,8 +220,8 @@ module Madmin
       # depend on incidental insertion-order tiebreaking; force created_at
       # into the opposite order of start so this only passes if the
       # controller actually sorts by start.
-      older.update_column(:created_at, 1.hour.from_now) # rubocop:disable Rails/SkipsModelValidations
-      recent.update_column(:created_at, 1.hour.ago) # rubocop:disable Rails/SkipsModelValidations
+      older.update_column(:created_at, 1.hour.from_now)
+      recent.update_column(:created_at, 1.hour.ago)
 
       get madmin_shows_path(scope: "past")
 
@@ -236,8 +236,8 @@ module Madmin
       # depend on incidental insertion-order tiebreaking; force created_at
       # into the opposite order of start so this only passes if the
       # controller actually sorts by start.
-      older.update_column(:created_at, 1.hour.from_now) # rubocop:disable Rails/SkipsModelValidations
-      recent.update_column(:created_at, 1.hour.ago) # rubocop:disable Rails/SkipsModelValidations
+      older.update_column(:created_at, 1.hour.from_now)
+      recent.update_column(:created_at, 1.hour.ago)
 
       get madmin_shows_path
 
@@ -370,7 +370,7 @@ module Madmin
     end
 
     test "add_nonsubscribers reports someone who couldn't be added as an error" do
-      attendee(shows(:past), "Jane").update_column(:first_name, "J") # rubocop:disable Rails/SkipsModelValidations
+      attendee(shows(:past), "Jane").update_column(:first_name, "J")
 
       post add_nonsubscribers_madmin_show_path(shows(:past))
 
@@ -710,7 +710,7 @@ module Madmin
     end
 
     test "show page says when automatic reminders couldn’t start" do
-      show.update_column(:auto_remind_attempted_at, Time.current) # rubocop:disable Rails/SkipsModelValidations
+      show.update_column(:auto_remind_attempted_at, Time.current)
 
       get madmin_show_path(show)
 
@@ -978,7 +978,7 @@ module Madmin
       fake_kind = lambda do
         unless triggered
           triggered = true
-          BatchRun.where(id: id).update_all(status: BatchRun.statuses[:completed], completed_at: Time.current) # rubocop:disable Rails/SkipsModelValidations
+          BatchRun.where(id: id).update_all(status: BatchRun.statuses[:completed], completed_at: Time.current)
         end
         original_kind.bind(self).call
       end

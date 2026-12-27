@@ -10,7 +10,7 @@ class DecodeHtmlEntitiesInRsvpsTest < ActiveSupport::TestCase
 
   test "decodes the entities ModelCleaners stored in last names and referrers, without callbacks" do
     rsvp = rsvps(:one)
-    rsvp.update_columns(last_name: "Smith &amp; Li&nbsp;&lt;3", referrer: "https://example.com/?a=1&amp;b=2") # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_columns(last_name: "Smith &amp; Li&nbsp;&lt;3", referrer: "https://example.com/?a=1&amp;b=2")
     updated_at = rsvp.reload.updated_at
 
     assert_no_emails { migrate }
@@ -22,7 +22,7 @@ class DecodeHtmlEntitiesInRsvpsTest < ActiveSupport::TestCase
 
   test "decodes each entity once" do
     rsvp = rsvps(:one)
-    rsvp.update_columns(last_name: "Use &amp;lt;b&amp;gt;") # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_columns(last_name: "Use &amp;lt;b&amp;gt;")
 
     migrate
 
@@ -31,7 +31,7 @@ class DecodeHtmlEntitiesInRsvpsTest < ActiveSupport::TestCase
 
   test "leaves text without those entities alone" do
     rsvp = rsvps(:one)
-    rsvp.update_columns(last_name: "Smith & Li < Jones &copy;") # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_columns(last_name: "Smith & Li < Jones &copy;")
 
     migrate
 

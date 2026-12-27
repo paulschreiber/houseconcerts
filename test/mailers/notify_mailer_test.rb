@@ -48,7 +48,7 @@ class NotifyMailerTest < ActionMailer::TestCase
 
   test "rsvp is a no-op when already notified for this exact save" do
     rsvp = rsvps(:one)
-    rsvp.update_column(:admin_notified_at, rsvp.updated_at) # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_column(:admin_notified_at, rsvp.updated_at)
 
     assert_no_emails do
       NotifyMailer.rsvp(rsvp, "new", nil).deliver_now
@@ -57,7 +57,7 @@ class NotifyMailerTest < ActionMailer::TestCase
 
   test "rsvp sends again for a genuinely later save" do
     rsvp = rsvps(:one)
-    rsvp.update_column(:admin_notified_at, 1.hour.ago(rsvp.updated_at)) # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_column(:admin_notified_at, 1.hour.ago(rsvp.updated_at))
 
     assert_emails 1 do
       NotifyMailer.rsvp(rsvp, "update", 1).deliver_now

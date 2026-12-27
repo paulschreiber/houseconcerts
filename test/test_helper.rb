@@ -60,7 +60,7 @@ module ActiveSupport
 
     # The fixture venue, shrunk to the smallest capacity a venue can have.
     def small_venue
-      venues(:one).tap { |venue| venue.update_columns(capacity: Settings.venue.min_capacity) } # rubocop:disable Rails/SkipsModelValidations
+      venues(:one).tap { |venue| venue.update_columns(capacity: Settings.venue.min_capacity) }
     end
 
     # Attaches a photo from test/fixtures/files to the artist, and returns
