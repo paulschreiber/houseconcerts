@@ -42,7 +42,7 @@ class ScheduledRemindersJobTest < ActiveSupport::TestCase
   end
 
   test "skips a show another run has already claimed" do
-    show.update_column(:auto_remind_attempted_at, Time.current) # rubocop:disable Rails/SkipsModelValidations
+    show.update_column(:auto_remind_attempted_at, Time.current)
 
     assert_no_enqueued_emails { run_job }
 

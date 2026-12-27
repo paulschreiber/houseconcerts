@@ -45,7 +45,7 @@ class AddNonsubscribersTest < ActiveSupport::TestCase
 
   test "reports a person who couldn't be saved instead of calling them skipped" do
     rsvp = yes_rsvp("Jane", "Smith")
-    rsvp.update_column(:first_name, "J") # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_column(:first_name, "J")
 
     result = nil
     assert_no_difference("Person.count") { result = AddNonsubscribers.call(shows(:past)) }

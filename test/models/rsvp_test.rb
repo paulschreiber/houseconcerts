@@ -184,7 +184,7 @@ class RsvpTest < ActiveSupport::TestCase
 
   test "clear_seats_if_no resets the confirmation/waitlist emailed_at flags so a later re-RSVP can resend" do
     rsvp = rsvps(:one)
-    rsvp.update_columns(confirmation_emailed_at: Time.current, waitlist_emailed_at: Time.current) # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_columns(confirmation_emailed_at: Time.current, waitlist_emailed_at: Time.current)
 
     rsvp.update!(response: "no")
 
@@ -382,7 +382,7 @@ class RsvpTest < ActiveSupport::TestCase
 
   test "notify_admin does not email the admin when an rsvp is confirmed" do
     rsvp = rsvps(:one)
-    rsvp.update_column(:confirmed, RSVP.confirmeds[:unconfirmed]) # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_column(:confirmed, RSVP.confirmeds[:unconfirmed])
 
     assert_no_emails do
       rsvp.confirm!
@@ -443,7 +443,7 @@ class RsvpTest < ActiveSupport::TestCase
   # already has 2 confirmed seats from rsvps(:one).
   test "can_confirm? allows a party to take the show past capacity plus overbook seats" do
     with_overbook(5) do
-      venues(:one).update_columns(capacity: 25) # rubocop:disable Rails/SkipsModelValidations
+      venues(:one).update_columns(capacity: 25)
       book(shows(:upcoming), 27) # 29 seats, one short of the 30 the show takes
       last = book(shows(:upcoming), 2).first # takes it to 31
 
@@ -459,7 +459,7 @@ class RsvpTest < ActiveSupport::TestCase
 
   test "can_confirm? is false once the seats ahead fill capacity plus overbook seats" do
     with_overbook(5) do
-      venues(:one).update_columns(capacity: 25) # rubocop:disable Rails/SkipsModelValidations
+      venues(:one).update_columns(capacity: 25)
       book(shows(:upcoming), 28) # 30 seats
       last = book(shows(:upcoming), 1).first
 
@@ -501,15 +501,15 @@ class RsvpTest < ActiveSupport::TestCase
 
   test "can_confirm? is true for an rsvp with room ahead of it even when the show is labelled sold out" do
     rsvp = rsvps(:one)
-    rsvp.update_column(:confirmed, RSVP.confirmeds[:unconfirmed]) # rubocop:disable Rails/SkipsModelValidations
-    rsvp.show.update_columns(availability: "sold_out") # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_column(:confirmed, RSVP.confirmeds[:unconfirmed])
+    rsvp.show.update_columns(availability: "sold_out")
 
     assert rsvp.can_confirm?
   end
 
   test "can_confirm? needs a complete show, since confirming sends the confirmation" do
     rsvp = rsvps(:one)
-    rsvp.update_column(:confirmed, RSVP.confirmeds[:unconfirmed]) # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_column(:confirmed, RSVP.confirmeds[:unconfirmed])
     assert rsvp.can_confirm?
 
     rsvp.show.artists = []

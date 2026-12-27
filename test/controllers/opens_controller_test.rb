@@ -29,7 +29,7 @@ class OpensControllerTest < ActionDispatch::IntegrationTest
 
   test "uses the kind hint to disambiguate a uniqid that collides across tables" do
     rsvp = rsvps(:one)
-    rsvp.update_column(:uniqid, people(:one).uniqid) # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_column(:uniqid, people(:one).uniqid)
 
     get open_tracking_path(tag: "test-show:confirm", uniqid: people(:one).uniqid, kind: "rsvp")
 
@@ -38,7 +38,7 @@ class OpensControllerTest < ActionDispatch::IntegrationTest
 
   test "falls back to a Person-then-RSVP lookup when no kind is given" do
     rsvp = rsvps(:one)
-    rsvp.update_column(:uniqid, people(:one).uniqid) # rubocop:disable Rails/SkipsModelValidations
+    rsvp.update_column(:uniqid, people(:one).uniqid)
 
     get open_tracking_path(tag: "test-show:invite", uniqid: people(:one).uniqid)
 

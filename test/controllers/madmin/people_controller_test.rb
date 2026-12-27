@@ -29,7 +29,7 @@ module Madmin
 
     test "show lists the shows attended and the RSVPs cancelled" do
       past = shows(:past)
-      past.update_columns(start: 2.months.ago, end: 2.months.ago + 2.hours) # rubocop:disable Rails/SkipsModelValidations
+      past.update_columns(start: 2.months.ago, end: 2.months.ago + 2.hours)
       attended = RSVP.create!(show: past, email: @person.email, first_name: "Jane", last_name: "Smith",
                               response: "yes", seats_reserved: 2, confirmed: "confirmed", seats_used: 1)
       cancelled = RSVP.create!(show: shows(:upcoming), email: @person.email, first_name: "Jane", last_name: "Smith",
@@ -129,7 +129,7 @@ module Madmin
     end
 
     test "invite does not email when there is no upcoming show" do
-      Show.upcoming.update_all(status: "cancelled") # rubocop:disable Rails/SkipsModelValidations
+      Show.upcoming.update_all(status: "cancelled")
 
       assert_no_emails do
         patch invite_madmin_person_path(@person)
@@ -189,13 +189,13 @@ module Madmin
       assert_select "a[href=?]", modify_rsvp_path(slug: Show.next.slug, uniqid: @person.uniqid), count: 0
 
       @person.active!
-      Show.update_all(start: 1.year.ago, end: 1.year.ago + 2.hours) # rubocop:disable Rails/SkipsModelValidations
+      Show.update_all(start: 1.year.ago, end: 1.year.ago + 2.hours)
       get madmin_people_path
       assert_select "a", text: "RSVP", count: 0
     end
 
     test "index hides the Invite button once a person is removed" do
-      Person.update_all(status: "removed") # rubocop:disable Rails/SkipsModelValidations
+      Person.update_all(status: "removed")
 
       get madmin_people_path
 
@@ -204,7 +204,7 @@ module Madmin
     end
 
     test "index hides the Invite button when the upcoming show is cancelled" do
-      Show.upcoming.update_all(status: "cancelled") # rubocop:disable Rails/SkipsModelValidations
+      Show.upcoming.update_all(status: "cancelled")
 
       get madmin_people_path
 
@@ -251,7 +251,7 @@ module Madmin
     end
 
     test "rsvp_no does not record a no RSVP when there is no upcoming show" do
-      Show.upcoming.update_all(status: "cancelled") # rubocop:disable Rails/SkipsModelValidations
+      Show.upcoming.update_all(status: "cancelled")
 
       assert_no_difference "RSVP.count" do
         patch rsvp_no_madmin_person_path(@person)
@@ -262,7 +262,7 @@ module Madmin
     end
 
     test "rsvp_no shows an alert instead of a false success notice when the save fails" do
-      @person.update_column(:first_name, "") # rubocop:disable Rails/SkipsModelValidations
+      @person.update_column(:first_name, "")
 
       assert_no_difference "RSVP.count" do
         patch rsvp_no_madmin_person_path(@person)
@@ -280,7 +280,7 @@ module Madmin
     end
 
     test "index hides the RSVP No button once a person is removed" do
-      Person.update_all(status: "removed") # rubocop:disable Rails/SkipsModelValidations
+      Person.update_all(status: "removed")
 
       get madmin_people_path
 
@@ -352,8 +352,8 @@ module Madmin
       newer = Person.create!(first_name: "Zed", last_name: "Zane", email: "zed@example.com")
       # Removing someone sets removed_at to now, so backdate them afterwards.
       [ older, newer ].each(&:removed!)
-      older.update_column(:removed_at, 2.days.ago) # rubocop:disable Rails/SkipsModelValidations
-      newer.update_column(:removed_at, 1.day.ago) # rubocop:disable Rails/SkipsModelValidations
+      older.update_column(:removed_at, 2.days.ago)
+      newer.update_column(:removed_at, 1.day.ago)
 
       get madmin_people_path(scope: "removed")
 

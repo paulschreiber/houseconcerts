@@ -247,7 +247,7 @@ class BatchRunFanOutJobTest < ActiveSupport::TestCase
     # Simulates a sibling fan-out execution (e.g. one that lost the
     # with_lock race but still reached the enqueue step) having already
     # claimed this item.
-    BatchRunItem.where(id: item.id).update_all(fan_out_enqueued_at: Time.current) # rubocop:disable Rails/SkipsModelValidations
+    BatchRunItem.where(id: item.id).update_all(fan_out_enqueued_at: Time.current)
 
     assert_no_enqueued_jobs only: BatchRunItemJob do
       BatchRunFanOutJob.perform_now(batch_run.id)

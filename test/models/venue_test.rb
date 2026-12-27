@@ -45,7 +45,7 @@ class VenueTest < ActiveSupport::TestCase
     venue = venues(:one)
     show = shows(:upcoming)
     past = shows(:past)
-    past.update_columns(availability: "sold_out") # rubocop:disable Rails/SkipsModelValidations
+    past.update_columns(availability: "sold_out")
     book(show, 12)
     assert_equal "available", show.reload.availability
 

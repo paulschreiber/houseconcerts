@@ -200,7 +200,7 @@ module Madmin
     end
 
     test "confirm shows an alert instead of a false success notice when the save fails" do
-      @rsvp.update_column(:first_name, "") # rubocop:disable Rails/SkipsModelValidations
+      @rsvp.update_column(:first_name, "")
 
       assert_no_emails do
         patch confirm_madmin_rsvp_path(@rsvp)
@@ -213,7 +213,7 @@ module Madmin
 
     test "waitlist shows an alert instead of a false success notice when the save fails" do
       @rsvp.show.update!(availability: "waitlisted")
-      @rsvp.update_column(:first_name, "") # rubocop:disable Rails/SkipsModelValidations
+      @rsvp.update_column(:first_name, "")
 
       assert_no_emails do
         patch waitlist_madmin_rsvp_path(@rsvp)

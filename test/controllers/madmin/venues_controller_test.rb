@@ -27,7 +27,7 @@ module Madmin
     end
 
     test "show displays multiline text as typed, not as markup" do
-      venues(:one).update_columns(contact_info: "Ring <b>twice</b>\nthen wait") # rubocop:disable Rails/SkipsModelValidations
+      venues(:one).update_columns(contact_info: "Ring <b>twice</b>\nthen wait")
 
       get madmin_venue_path(venues(:one))
 
@@ -122,7 +122,7 @@ module Madmin
       create_venue(name: "Zebra Hall")
       venues(:one).update!(name: "Aardvark Hall")
       # Newest first (Madmin's default) would put Zebra first.
-      venues(:one).update_column(:created_at, 1.day.ago) # rubocop:disable Rails/SkipsModelValidations
+      venues(:one).update_column(:created_at, 1.day.ago)
 
       get madmin_venues_path
 
